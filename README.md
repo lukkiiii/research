@@ -1,39 +1,53 @@
-# Link-reflection positivity on a finite lattice
+# Link-reflection positivity for overlap Dirac determinants
 
-**[Read the paper](./Link_Positivity.pdf)** · [Download PDF](https://raw.githubusercontent.com/lukkiiii/research/main/Link_Positivity.pdf) · [Citation](./citation.bib) · [Discuss the derivation](https://github.com/lukkiiii/research/issues)
+**A finite-lattice counterexample and its continuum test**  
+Lattice gauge theory · 20 December 2026 · Two AI-assisted technical notes for independent review
 
-*A proposed four-dimensional counterexample to link-reflection positivity for overlap Dirac determinants*  
-20 December 2026 · Lattice gauge theory · Technical note for independent review
+Can a lattice model fail a basic consistency test on a coarse grid and still pass the same test as the grid gets finer? In the example studied here, **the sign changes when the distance between the probes stays fixed in physical units.** The first paper asks whether a violation exists on a particular lattice. The second asks whether that violation persists under refinement.
 
-Can two gauge-field histories have a larger overlap with each other than their individual norms allow? Reflection positivity rules this out by the Cauchy–Schwarz inequality. This note proposes a pair of histories that violate the bound on a $2^3 \times 6$ lattice after the fermions are integrated out.
+| Paper | Main question | Finding |
+| --- | --- | --- |
+| **I** · [A proposed four-dimensional counterexample to link-reflection positivity for overlap Dirac determinants](./Link_Positivity.pdf) · [Download PDF](https://raw.githubusercontent.com/lukkiiii/research/main/Link_Positivity.pdf) | Can two reflected field histories violate the positivity bound on a $2^3\times6$ lattice? | The determinant calculation gives a negative response. The paper argues that the violation persists at sufficiently weak bare gauge coupling on this fixed lattice. |
+| **II** · [Does the link-positivity violation survive the continuum limit?](./Continuum_Test.pdf) · [Download PDF](https://raw.githubusercontent.com/lukkiiii/research/main/Continuum_Test.pdf) | What happens to the same comparison as the spacing decreases? | The fixed-distance response approaches a positive value in the ordered limit studied. Tests that move toward the reflection boundary can still fail. |
 
-## The test
+[**Cite the papers**](./citation.bib) · [**Discuss the derivation**](https://github.com/lukkiiii/research/issues)
 
-Split the lattice across two time boundaries. Vary one set of spatial links on each half by angles $x$ and $w$, then integrate over the temporal links that cross the boundaries. The resulting kernel $L$ compares one half-history with the reflection of another.
+## How the two results fit together
 
-For a smooth positive semidefinite kernel with $L(0,0)>0$, a necessary condition is
+Reflection positivity is a condition used to reconstruct a quantum theory with nonnegative state norms from Euclidean correlations. Imagine comparing a field history with the reflection of another. The cross comparison cannot exceed the geometric mean of the two self comparisons if the kernel is positive semidefinite.
+
+Write $L(x,w)$ for the kernel obtained by varying a spatial link angle on each half and integrating over links crossing the two time boundaries. For a smooth kernel with $L(0,0)>0$, a necessary condition is
 
 $$
-\left.\frac{\partial^2}{\partial x\,\partial w}\log |L(x,w)|\right|_{(0,0)} \ge 0.
+H=\left.\frac{\partial^2}{\partial x\,\partial w}\log |L(x,w)|\right|_{(0,0)}\geq 0.
 $$
 
-The proposed counterexample turns on the **sign of this derivative**. The note derives a negative bound in a limiting kernel and argues that the resulting strict inequality persists at sufficiently large finite $\beta$.
+A negative value rules out positivity for that kernel. A positive value passes this particular test. Other choices of field histories can still fail.
 
-## Reading guide
+### The comparison at fixed physical distance
 
-| Pages | Argument |
-| --- | --- |
-| 1 | Specifies the gauge group, boundary conditions, mass range and overlap operator. |
-| 2–3 | Derives the kernel test and analyzes the integration over crossing links. |
-| 3–4 | Reduces the sign calculation to spatial modes and bounds the coefficients over continuous twist angles. |
-| 5 | Compares the Fourier and position-space calculations, examines Wilson controls and identifies open questions. |
+Paper II keeps the spatial side length at one, the time period at three and the separation at 1.5. It uses spacing $1/N$ and lattice mass $1/N$. These selected rows from page 1 show the response for an SU(2) doublet per unit of total squared charge.
 
-**Scope.** The lattice size and masses stay fixed as the gauge coupling decreases. The argument gives no explicit coupling threshold. Whether the effect survives a continuum limit remains open.
+| Spatial sites per side | Spacetime sites | Response $H$ | Sign test |
+| ---: | ---: | ---: | :--- |
+| 2 | 48 | −0.000851164 | Fails |
+| 6 | 3,888 | +0.000059432 | Passes |
+| 18 | 314,928 | +0.000021676 | Passes |
+| 98 | 276,710,448 | +0.000018751 | Passes |
+| Continuum | — | +0.000018654 | Passes |
 
-## Independent verification
+The finest direct sum differs from the separately calculated continuum value by about **0.52%**. Translation symmetry reduces the computation to momentum sums. The site counts give the size of the represented lattice. The calculation does not sample that many independently fluctuating gauge fields.
 
-The note reports agreement within $1.31 \times 10^{-9}$ across 24 numerical comparisons. All 12 Wilson controls gave positive mixed finite differences. These checks concern the determinant calculation. They do not independently verify the integration over gauge fields.
+**Why distance matters.** A pulse kept a few lattice steps from the reflection boundary gets physically closer to it every time the spacing shrinks. In Paper II, a signed combination of three such pulses still gives a negative result on the finest grid. A persistent violation at a fixed physical distance would have a different implication.
 
-The most useful next check is to integrate or bound the crossing links directly at a specified finite coupling while retaining the gauge projection. For a [technical comment](https://github.com/lukkiiii/research/issues/new), please include the page, the equation or assumption being tested, and a derivation or reproducible example.
+## Scope and verification
 
-This release contains the five-page AI-assisted manuscript and its citation. The computational scripts referenced in the manuscript are not included. The proposed result awaits independent review.
+- **Paper I** reports agreement within $1.31\times10^{-9}$ between two determinant calculations in 24 comparisons. All 12 Wilson controls gave the opposite sign. The argument extending the violation to sufficiently large finite $\beta$ relies on integration over the crossing links. The paper gives no explicit threshold.
+- **Paper II** takes the weak-coupling limit at fixed resolution with boundary fields pinned, removes the pinning, then refines the grid. It also tests stronger pulses, alternative temporal boundary conditions and expanding physical boxes. The Lean checks cover selected mathematical steps. The complete field-theory derivation remains open to review.
+- **The open question** is whether a fixed, gauge-invariant observable retains a strictly negative response when the gauge fields fluctuate and the physical scales are matched across resolutions. Neither paper establishes a failure of continuum quantum theory or a new physical law.
+
+## Independent review
+
+The repository contains both five-page papers and their bibliographic entries. The code and data referenced in the papers belong to a separate computational archive.
+
+Particularly useful checks include direct integration of the crossing links at a specified finite coupling, an independent derivation of the mixed response, and a test of the order of limits in Paper II. To [report a correction or replication](https://github.com/lukkiiii/research/issues/new), identify the paper, page and equation, then include the assumptions and a derivation or reproducible example.
